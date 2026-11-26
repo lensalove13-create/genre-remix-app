@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta
+      name="description"
+      content="Remix a song you made into another genre. Works on your phone or computer, and can be installed like an app."
+    />
+    <title>Genre Flip</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <img src="./icons/icon-192.png" alt="" width="48" height="48" />
+          <div>
+            <h1>Genre Flip</h1>
+            <p>Turn your song into a new style</p>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="open-settings">Settings</button>
+      </header>
+
+      <p class="note">
+        Please upload a song you made, own, or have a license to use.
+        <strong>Copyrighted tracks are rejected and you are not billed.</strong>
+        Each successful remix costs about <strong>$0.08</strong> in Stability AI credits.
+      </p>
+
+      <p class="install-hint" id="install-hint" hidden>
+        You can install Genre Flip on your home screen.
+        <button type="button" class="choose" id="install-btn">Install</button>
+      </p>
+
+      <section>
+        <h2>1. Upload your song</h2>
+        <div class="dropzone" id="dropzone">
+          <strong>Drop an MP3 or WAV here</strong>
+          <p>Up to 6 minutes 20 seconds, about 90 MB.</p>
+          <input id="file-input" class="sr-only" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav,audio/x-wav,audio/wave" />
+          <button type="button" class="choose" id="choose-file">Choose file</button>
+        </div>
+        <div class="file-card" id="file-card" hidden>
+          <div class="meta">
+            <p class="name" id="file-name"></p>
+            <p class="sub" id="file-sub"></p>
+          </div>
+          <button type="button" class="clear" id="clear-file">Remove</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>2. Pick a genre</h2>
+        <div class="genres" id="genres"></div>
+        <div class="custom-wrap" id="custom-wrap" hidden>
+          <label class="sr-only" for="custom-prompt">Custom style prompt</label>
+          <textarea
+            id="custom-prompt"
+            maxlength="10000"
+            placeholder="Describe the style you want, for example: a dreamy bossa nova with soft nylon guitar and brushed drums"
+          ></textarea>
+        </div>
+      </section>
+
+      <section class="slider-card">
+        <h2>3. How much to change</h2>
+        <div class="slider-head">
+          <span>Strength</span>
+          <strong id="strength-value">0.50</strong>
+        </div>
+        <label class="sr-only" for="strength">How much to change the song</label>
+        <input id="strength" type="range" min="0" max="1" step="0.01" value="0.5" />
+        <div class="slider-ends">
+          <span>Keep it recognizable</span>
+          <span>A bolder new style</span>
+        </div>
+      </section>
+
+      <button type="button" class="remix-btn" id="remix-btn">Remix this song</button>
+      <div class="status" id="status" hidden></div>
+
+      <div class="results" id="results" hidden>
+        <article class="result-card">
+          <h3>Original</h3>
+          <p class="sub" id="original-caption"></p>
+          <audio id="original-audio" controls></audio>
+        </article>
+        <article class="result-card">
+          <h3>Remix</h3>
+          <p class="sub" id="remix-caption"></p>
+          <audio id="remix-audio" controls></audio>
+          <button type="button" class="download-btn" id="download-remix">Download remix</button>
+        </article>
+      </div>
+
+      <section class="history" id="history" hidden>
+        <h2>Recent remixes</h2>
+        <div class="history-list" id="history-list"></div>
+      </section>
+    </div>
+
+    <div class="overlay" id="settings" role="dialog" aria-labelledby="settings-title" aria-modal="true">
+      <div class="sheet">
+        <h2 id="settings-title">Settings</h2>
+        <p>
+          Genre Flip talks to Stability AI from your browser. Paste your own API key below.
+          It is saved only in this device's browser, never in the app files or on GitHub.
+        </p>
+        <p>
+          Get a key at
+          <a href="https://platform.stability.ai/account/keys" target="_blank" rel="noopener noreferrer">platform.stability.ai/account/keys</a>.
+          New accounts usually get a few free credits (about 3 remixes). After that, each successful remix is 8 credits, which is about $0.08.
+        </p>
+        <label for="api-key-input">Stability API key</label>
+        <input id="api-key-input" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…" />
+        <p class="key-state" id="key-state"></p>
+        <div class="sheet-actions">
+          <button type="button" class="primary" id="save-key">Save key</button>
+          <button type="button" id="toggle-key">Show</button>
+          <button type="button" id="remove-key">Remove</button>
+        </div>
+        <div class="sheet-actions">
+          <button type="button" id="close-settings">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
